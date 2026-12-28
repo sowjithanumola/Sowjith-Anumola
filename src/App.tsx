@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useMemo, useEffect } from "react";
-import { motion, useMotionValue, useSpring, useTransform, useScroll, AnimatePresence } from "motion/react";
+import React, { useState, useMemo } from "react";
+import { motion, useTransform, useScroll, AnimatePresence } from "motion/react";
 import {
   Github,
   Mail,
@@ -13,30 +13,27 @@ import {
   AtSign,
   MessageSquare,
   Link as LinkIcon,
-  ExternalLink,
   Sparkles,
   Terminal,
   Code2,
-  Cpu,
-  Layers,
   Search,
   X,
   Menu,
   ArrowUpRight,
   ChevronRight,
-  Calendar,
   Cake,
   Twitter,
   ChevronDown,
   UserCheck
 } from "lucide-react";
-import { PROJECTS, CATEGORIES, Category, SKILLS_DATA, Project } from "./constants";
+import { PROJECTS, CATEGORIES, Category, SKILLS_DATA } from "./constants";
 import ProjectCard from "./components/ProjectCard";
 import AudioPlayer from "./components/AudioPlayer";
 import CategoryDistributionChart from "./components/CategoryDistributionChart";
 import InteractiveMascot from "./components/InteractiveMascot";
-import MyJourneyTimeline from "./components/MyJourneyTimeline";
 import AppleHelloLoader from "./components/AppleHelloLoader";
+import OmniBrowserShowcase from "./components/OmniBrowserShowcase";
+import SpotifyArtistWidget from "./components/SpotifyArtistWidget";
 
 const avatarImg = "/sowjith-avatar.jpg";
 
@@ -50,14 +47,12 @@ export default function App() {
   const { scrollY } = useScroll();
   const headerNameOpacity = useTransform(scrollY, [140, 260], [0, 1]);
 
-  // Big animated photo scroll transforms:
-  // Initial state: photo is big and prominent ("make the inamge to bigh")
-  // Scroll down: photo smoothly scales down and fades away ("image goies")
+  // Hero avatar scroll transforms
   const bigImageOpacity = useTransform(scrollY, [0, 140, 240], [1, 0.35, 0]);
   const bigImageScale = useTransform(scrollY, [0, 240], [1, 0.72]);
   const bigImageY = useTransform(scrollY, [0, 240], [0, -35]);
 
-  // Name and identity reveal as user scrolls down ("my name comes")
+  // Identity reveal on scroll
   const nameOpacity = useTransform(scrollY, [0, 80, 200], [0.35, 0.75, 1]);
   const nameY = useTransform(scrollY, [0, 200], [25, 0]);
 
@@ -157,7 +152,13 @@ export default function App() {
           </div>
 
           {/* Zone 2: Navigation Links */}
-          <nav className="hidden md:flex items-center gap-7 text-xs font-mono font-semibold uppercase tracking-widest text-zinc-400">
+          <nav className="hidden md:flex items-center gap-4 lg:gap-6 text-xs font-mono font-semibold uppercase tracking-widest text-zinc-400">
+            <a
+              href="#omni-release"
+              className="text-cyan-300 hover:text-cyan-200 hover:underline underline-offset-8 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded px-1"
+            >
+              Omni
+            </a>
             <a
               href="#featured"
               className="hover:text-white hover:underline underline-offset-8 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 rounded px-1"
@@ -175,12 +176,6 @@ export default function App() {
               className="hover:text-white hover:underline underline-offset-8 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 rounded px-1"
             >
               About
-            </a>
-            <a
-              href="#journey"
-              className="hover:text-white hover:underline underline-offset-8 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 rounded px-1"
-            >
-              My Journey
             </a>
             <a
               href="#skills"
@@ -227,6 +222,14 @@ export default function App() {
               className="md:hidden border-t border-white/10 bg-[#0a0316]/95 backdrop-blur-2xl px-6 py-6 flex flex-col gap-4 overflow-hidden"
             >
               <a
+                href="#omni-release"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-sm font-mono font-medium text-cyan-300 hover:text-cyan-200 py-1.5 flex items-center justify-between"
+              >
+                <span>Omni Browser</span>
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/30 text-cyan-300">v1.0.0 · Android</span>
+              </a>
+              <a
                 href="#featured"
                 onClick={() => setMobileMenuOpen(false)}
                 className="text-sm font-mono font-medium text-zinc-300 hover:text-lime-300 py-1.5"
@@ -246,14 +249,6 @@ export default function App() {
                 className="text-sm font-mono font-medium text-zinc-300 hover:text-lime-300 py-1.5"
               >
                 About Sowjith
-              </a>
-              <a
-                href="#journey"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-mono font-medium text-cyan-300 hover:text-cyan-200 py-1.5 flex items-center justify-between"
-              >
-                <span>My Journey</span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/30 text-cyan-300">Age 9 → KeyFlow</span>
               </a>
               <a
                 href="#skills"
@@ -440,7 +435,7 @@ export default function App() {
                         <span className="text-cyan-300">"role"</span>: <span className="text-pink-300">"Solo Coder & Builder"</span>,
                       </p>
                       <p>
-                        <span className="text-cyan-300">"startedCoding"</span>: <span className="text-emerald-300">"Age 10 (2023)"</span>,
+                        <span className="text-cyan-300">"startedCoding"</span>: <span className="text-emerald-300">"Age 9"</span>,
                       </p>
                       <p>
                         <span className="text-cyan-300">"focus"</span>: [<span className="text-amber-300">"AI Agents"</span>, <span className="text-amber-300">"WebOS"</span>, <span className="text-amber-300">"DAWs"</span>],
@@ -471,6 +466,9 @@ export default function App() {
             </div>
           </motion.div>
         </section>
+
+        {/* FIRST OFFICIAL APP RELEASE — OMNI BROWSER */}
+        <OmniBrowserShowcase />
 
         {/* FEATURED FLAGSHIP SPOTLIGHT (WebOS, ECHOROOM, OpenCut, Focus Mate) */}
         <section id="featured" className="mb-32 content-auto gpu-layer">
@@ -682,9 +680,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* MY JOURNEY VERTICAL TIMELINE SECTION */}
-        <MyJourneyTimeline />
-
         {/* SKILLS SECTION (Grouped as requested) */}
         <section id="skills" className="mb-36 content-auto gpu-layer">
           <div className="text-center mb-14">
@@ -888,22 +883,21 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-white/10 py-10 px-6 text-center text-xs font-mono text-zinc-500 relative z-10">
+      <footer className="border-t border-white/10 pt-10 pb-28 sm:pb-24 px-6 text-center text-xs font-mono text-zinc-500 relative z-10">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="font-bold text-white">Sowjith Anumola</span>
             <span>·</span>
             <span className="text-lime-400">"Sowjith, solo coder."</span>
           </div>
-          <div className="flex items-center gap-4 text-zinc-400">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-zinc-400">
             <a
-              href="https://x.com/iamsowjith"
+              href="https://open.spotify.com/artist/2NZbf8H2YDSf7zH9x4rO3x"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-sky-400 transition-colors flex items-center gap-1.5"
+              className="hover:text-[#1DB954] transition-colors"
             >
-              <Twitter size={13} className="text-sky-400" />
-              <span>Twitter</span>
+              Spotify
             </a>
             <a
               href="https://github.com/sowjithanumola"
@@ -919,6 +913,9 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Floating Spotify Artist Profile Widget (Bottom-Left) */}
+      <SpotifyArtistWidget />
 
       {/* Interactive Draggable Mascot Bot */}
       <InteractiveMascot />

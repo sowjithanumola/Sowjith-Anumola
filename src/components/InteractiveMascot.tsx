@@ -10,6 +10,7 @@ import {
   Volume2,
   VolumeX
 } from "lucide-react";
+import { PROJECTS } from "../constants";
 
 // Types of emotional expressions for the mascot
 export type MascotExpression = "happy" | "wink" | "surprised" | "stars" | "dizzy" | "cool" | "curious";
@@ -42,17 +43,17 @@ const SECTION_CONFIGS: Record<string, { quote: string; expression: MascotExpress
   },
   featured: {
     title: "Flagship",
-    quote: "These are flagship creations: PHYSIX LAB, FrameFlow, CircuitForge, TabVault & WebOS! 🌟",
+    quote: "Check out flagship creations: Omni Browser, PHYSIX LAB, FrameFlow, CircuitForge & WebOS! 🌟",
     expression: "cool",
     emoji: "⭐",
-    guideDesc: "Top software: Physics simulation lab, GIF studio, circuit studio, bookmark vault & browser OS."
+    guideDesc: "Top releases: Android browser, physics lab, GIF studio, circuit studio & browser OS."
   },
   projects: {
     title: "Projects",
-    quote: "Psst... check out these cool projects! 33+ shipped live! 🛠️",
+    quote: `Psst... check out these cool projects! ${PROJECTS.length} shipped live! 🛠️`,
     expression: "stars",
     emoji: "✨",
-    guideDesc: "33 live shipped apps with category distribution analytics."
+    guideDesc: `${PROJECTS.length} live shipped apps with category distribution analytics.`
   },
   about: {
     title: "About",
@@ -60,13 +61,6 @@ const SECTION_CONFIGS: Record<string, { quote: string; expression: MascotExpress
     expression: "happy",
     emoji: "⭐",
     guideDesc: "Solo builder story, coding since age 9, born March 12, 2013."
-  },
-  journey: {
-    title: "Journey",
-    quote: "Started coding at age 9! Every creation has a beginning. 🎧✨",
-    expression: "stars",
-    emoji: "🎵",
-    guideDesc: "Sowjith's personal journey from age 9 to KeyFlow and 33+ apps."
   },
   skills: {
     title: "Skills",
@@ -333,7 +327,7 @@ export default function InteractiveMascot() {
 
   // Section Tracking with IntersectionObserver & Dwell Hysteresis
   useEffect(() => {
-    const sectionIds = ["hero", "featured", "projects", "about", "journey", "skills", "contact"];
+    const sectionIds = ["hero", "featured", "projects", "about", "skills", "contact"];
     const sectionRatios = new Map<string, number>();
     let dwellTimer: NodeJS.Timeout | null = null;
     let candidateSection = "";
@@ -436,7 +430,7 @@ export default function InteractiveMascot() {
       "Psst... Did you try dragging me across the screen? 🛸",
       "Born March 12, 2013 — building tomorrow's tech today! 🎂",
       "Check out the interactive Category Chart above! 📊",
-      "Did you know? 33 live apps are shipped right here! ✨",
+      `Did you know? ${PROJECTS.length} live apps are shipped right here! ✨`,
       "*happy robot antenna dances with neon sparks* 🤖",
       "SoloBot online and ready to guide you anytime! ⭐"
     ];

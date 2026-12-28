@@ -31,6 +31,16 @@ export type Category = (typeof CATEGORIES)[number];
 
 export const PROJECTS: Project[] = [
   {
+    name: "Omni Browser",
+    url: "https://omni-browser-seven.vercel.app/",
+    description: "First official Android app release (v1.0.0). Fast, calm, and dependable browsing with split-screen tabs, 7 search engines, and local privacy controls.",
+    category: "Developer Tools",
+    tags: ["Android App", "First Official Release", "v1.0.0", "Split-Screen", "Privacy"],
+    featured: true,
+    complexity: "Advanced",
+    lastUpdated: "Dec 2026"
+  },
+  {
     name: "PHYSIX LAB",
     url: "https://physix-lab.vercel.app/",
     description: "Interactive browser-based physics simulation laboratory for gravity, fluid dynamics, electromagnetism, optics, chaos theory, molecular physics, and rigid-body mechanics in 2D and 3D.",

@@ -5,17 +5,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply antialiased overflow-x-hidden transition-colors duration-300;
-  }
-  /* Dark Mode Default */
-  html:not([data-theme="light"]) body,
-  html.dark body {
-    @apply bg-[#07020e] text-zinc-100 selection:bg-lime-400 selection:text-black;
-  }
-  /* Light Mode */
-  html[data-theme="light"] body,
-  html.light body {
-    @apply bg-[#f8fafc] text-zinc-900 selection:bg-amber-400 selection:text-black;
+    @apply antialiased overflow-x-hidden bg-[#07020e] text-zinc-100 selection:bg-lime-400 selection:text-black;
   }
   section {
     scroll-margin-top: 96px;
@@ -119,18 +109,4 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(163, 230, 53, 0.5);
-}
-
-/* Custom Scrollbar - Light Mode */
-html[data-theme="light"] ::-webkit-scrollbar-track,
-.light ::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-html[data-theme="light"] ::-webkit-scrollbar-thumb,
-.light ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.6);
-}
-html[data-theme="light"] ::-webkit-scrollbar-thumb:hover,
-.light ::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 158, 11, 0.8);
 }

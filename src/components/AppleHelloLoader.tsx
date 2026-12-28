@@ -39,7 +39,7 @@ export default function AppleHelloLoader({
   const [progress, setProgress] = useState(0);
   const [greetingIndex, setGreetingIndex] = useState(0);
   const [isHandwritingDrawn, setIsHandwritingDrawn] = useState(false);
-  const [statusText, setStatusText] = useState("Initializing KeyFlow...");
+  const [statusText, setStatusText] = useState("Preparing portfolio...");
   const startTimeRef = useRef<number>(Date.now());
   const animationFrameRef = useRef<number | null>(null);
 
@@ -78,6 +78,7 @@ export default function AppleHelloLoader({
       // 3. Preload avatar & critical assets
       await Promise.allSettled([
         preloadImage("/sowjith-avatar.jpg"),
+        preloadImage("/spotify-artist.jpg"),
         preloadImage("/favicon.svg")
       ]);
 
@@ -194,7 +195,7 @@ export default function AppleHelloLoader({
             }
           }}
           role="dialog"
-          aria-label="Loading KeyFlow"
+          aria-label="Loading Sowjith Anumola Portfolio"
           aria-live="polite"
         >
           {/* Subtle Ambient Vignette & Apple Device Glow */}
@@ -318,7 +319,7 @@ export default function AppleHelloLoader({
           {/* Minimalist Apple Footer / Skip Prompt */}
           <div className="absolute bottom-8 sm:bottom-10 inset-x-0 px-8 flex items-center justify-between text-xs text-zinc-500 font-mono">
             <span className="hidden sm:inline-block tracking-widest uppercase text-[10px] text-zinc-600">
-              KeyFlow by Sowjith · Solo Creator
+              Sowjith Anumola · Solo Coder
             </span>
             <button
               onClick={(e) => {

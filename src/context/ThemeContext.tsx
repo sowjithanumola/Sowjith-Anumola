@@ -15,7 +15,6 @@ const THEME_STORAGE_KEY = "sowjith_portfolio_theme_v2";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const theme: Theme = "dark";
-  const isDark = true;
   const toggleTheme = () => {};
   const setTheme = () => {};
 
