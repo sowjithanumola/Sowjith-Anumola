@@ -9,7 +9,8 @@ import {
   Palette,
   Share2,
   Layers,
-  Clock
+  Clock,
+  Github
 } from "lucide-react";
 import { Project } from "../constants";
 import { useTheme } from "../context/ThemeContext";
@@ -246,7 +247,7 @@ export default function ProjectCard({ project, idx = 0 }: ProjectCardProps) {
               : "text-zinc-900 bg-zinc-100 hover:bg-lime-400 hover:text-black border border-zinc-300/80"
           }`}
         >
-          <span>Live Demo</span>
+          <span>{project.repoUrl ? "Website" : "Live Demo"}</span>
           <ExternalLink
             size={14}
             className="transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
@@ -254,8 +255,22 @@ export default function ProjectCard({ project, idx = 0 }: ProjectCardProps) {
           />
         </a>
 
-        {/* Last Updated Timestamp or Dev Origin */}
-        {project.lastUpdated ? (
+        {/* GitHub Repository Link (when provided) or Last Updated Timestamp */}
+        {project.repoUrl ? (
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-1.5 text-xs font-mono font-semibold tracking-wider uppercase px-3.5 py-2 rounded-xl border transition-all duration-200 focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:outline-none ${
+              isDark
+                ? "text-zinc-300 bg-white/[0.04] border-white/10 hover:border-white/25 hover:text-white"
+                : "text-zinc-700 bg-zinc-100 border-zinc-200 hover:text-black"
+            }`}
+          >
+            <Github size={14} aria-hidden="true" />
+            <span>GitHub</span>
+          </a>
+        ) : project.lastUpdated ? (
           <div
             className={`inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-lg border ${
               isDark

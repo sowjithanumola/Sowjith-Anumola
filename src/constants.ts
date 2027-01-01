@@ -3,6 +3,7 @@ export type ComplexityLevel = "Advanced" | "Intermediate" | "Experimental";
 export interface Project {
   name: string;
   url: string;
+  repoUrl?: string;
   description: string;
   category:
     | "AI & Agents"
@@ -33,12 +34,12 @@ export const PROJECTS: Project[] = [
   {
     name: "Omni Browser",
     url: "https://omni-browser-seven.vercel.app/",
-    description: "First official Android app release (v1.0.0). Fast, calm, and dependable browsing with split-screen tabs, 7 search engines, and local privacy controls.",
+    repoUrl: "https://github.com/sowjithanumola/Omni-Browser",
+    description: "Omni Browser is an Android web browser designed to bring multiple search engines together in one place. Explore different search platforms, switch between them effortlessly, and enjoy a clean, unified browsing experience.",
     category: "Developer Tools",
-    tags: ["Android App", "First Official Release", "v1.0.0", "Split-Screen", "Privacy"],
+    tags: [],
     featured: true,
-    complexity: "Advanced",
-    lastUpdated: "Dec 2026"
+    complexity: "Advanced"
   },
   {
     name: "PHYSIX LAB",

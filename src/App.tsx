@@ -227,7 +227,7 @@ export default function App() {
                 className="text-sm font-mono font-medium text-cyan-300 hover:text-cyan-200 py-1.5 flex items-center justify-between"
               >
                 <span>Omni Browser</span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/30 text-cyan-300">v1.0.0 · Android</span>
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/30 text-cyan-300">Android</span>
               </a>
               <a
                 href="#featured"

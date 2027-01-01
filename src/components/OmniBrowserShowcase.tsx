@@ -1,52 +1,21 @@
 /**
  * @file OmniBrowserShowcase.tsx
- * Dedicated flagship milestone showcase for Omni Browser v1.0.0 —
- * Sowjith Anumola's first officially released Android application.
- * Uses verified screenshots from github.com/sowjithanumola/Omni-Browser
- * and a crisp vector recreation of the official Omni Browser app icon.
+ * Clean flagship showcase for Omni Browser — Sowjith Anumola's Android web browser.
+ * Features the project description, official website link, GitHub repository link,
+ * and real app screenshots (no fixed version numbers, dates, or download links).
  */
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Globe,
-  Download,
   Github,
-  ShieldCheck,
-  Columns2,
-  Search,
-  Layers,
   Smartphone,
   ArrowUpRight
 } from "lucide-react";
 
 const OMNI_WEBSITE = "https://omni-browser-seven.vercel.app/";
 const OMNI_REPO = "https://github.com/sowjithanumola/Omni-Browser";
-const OMNI_RELEASE =
-  "https://github.com/sowjithanumola/Omni-Browser/releases/tag/v1.0.0";
-
-const HIGHLIGHTS = [
-  {
-    icon: Columns2,
-    title: "Split-Screen Multitasking",
-    detail: "Side-by-side panes built for Android phones and tablets."
-  },
-  {
-    icon: Search,
-    title: "7 Search Engines",
-    detail: "Switch instantly between Brave, DuckDuckGo, Google, Bing & more."
-  },
-  {
-    icon: Layers,
-    title: "Flexible Tab Workspaces",
-    detail: "Horizontal compact tabs, vertical sidebar, and recent recovery."
-  },
-  {
-    icon: ShieldCheck,
-    title: "Local Privacy Controls",
-    detail: "Tracking prevention, HTTPS-only mode, cookies & private browsing."
-  }
-];
 
 const SCREENSHOTS = [
   {
@@ -88,13 +57,9 @@ function OmniAppIcon({ className = "w-14 h-14" }: { className?: string }) {
           <stop offset="100%" stopColor="#03070B" />
         </linearGradient>
       </defs>
-      {/* Rounded Android adaptive icon container */}
       <rect x="2" y="2" width="116" height="116" rx="28" fill="url(#omniTile)" />
-      {/* Outer luminous ice-cyan halo ring */}
       <circle cx="60" cy="60" r="46" stroke="url(#omniRingOuter)" strokeWidth="8.5" />
-      {/* Inner obsidian core */}
       <circle cx="60" cy="60" r="40" fill="#04080D" />
-      {/* Iconic rotated white diamond frame */}
       <rect
         x="37"
         y="37"
@@ -104,12 +69,9 @@ function OmniAppIcon({ className = "w-14 h-14" }: { className?: string }) {
         transform="rotate(45 60 60)"
         fill="#F8FAFC"
       />
-      {/* Subtle diagonal cut notches matching original icon */}
       <line x1="28" y1="28" x2="92" y2="92" stroke="#04080D" strokeWidth="2.8" />
-      {/* Inner dark cutout + cyan compass ring */}
       <circle cx="60" cy="60" r="22" fill="#04080D" />
       <circle cx="60" cy="60" r="17.5" stroke="url(#omniRingInner)" strokeWidth="4.2" />
-      {/* Compass needle pointing NE-SW */}
       <path
         d="M68.5 51.5L63.5 63.5L51.5 68.5L56.5 56.5L68.5 51.5Z"
         stroke="#F8FAFC"
@@ -156,26 +118,21 @@ export default function OmniBrowserShowcase() {
         />
 
         <div className="relative z-10 p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* LEFT COLUMN: Editorial Release Story & Actions */}
+          {/* LEFT COLUMN: Description & Official Links */}
           <div className="lg:col-span-6 flex flex-col">
-            {/* Milestone Line — Clean Unboxed Hierarchy + Single Badge */}
             <div className="flex flex-wrap items-center gap-3 mb-6">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/12 border border-cyan-400/35 text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-cyan-300">
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse" aria-hidden="true" />
                 First Official Release
               </span>
-              <span className="text-xs font-mono text-zinc-400 flex items-center gap-2">
-                <span className="text-white font-semibold">v1.0.0</span>
-                <span className="text-zinc-600" aria-hidden="true">·</span>
-                <span className="inline-flex items-center gap-1 text-emerald-400/95">
-                  <Smartphone size={12} aria-hidden="true" />
-                  Android
-                </span>
+              <span className="inline-flex items-center gap-1 text-xs font-mono text-emerald-400/95">
+                <Smartphone size={12} aria-hidden="true" />
+                Android
               </span>
             </div>
 
             {/* Brand Lockup: Vector App Icon + Display Title */}
-            <div className="flex items-center gap-4 sm:gap-5 mb-5">
+            <div className="flex items-center gap-4 sm:gap-5 mb-6">
               <motion.div
                 whileHover={{ scale: 1.06, rotate: -2 }}
                 transition={{ type: "spring", stiffness: 320, damping: 20 }}
@@ -194,104 +151,59 @@ export default function OmniBrowserShowcase() {
               </div>
             </div>
 
-            {/* Description */}
-            <p className="text-[15px] sm:text-base text-zinc-300 leading-relaxed max-w-xl mb-7">
-              Omni Browser is an Android web browser designed for fast, calm, and
-              dependable browsing. It features clean navigation, dependable tab
-              management, and local privacy controls without unnecessary clutter.
+            {/* Exact Project Description */}
+            <p className="text-[15px] sm:text-base text-zinc-300 leading-relaxed max-w-xl mb-8">
+              Omni Browser is an Android web browser designed to bring multiple
+              search engines together in one place. Explore different search
+              platforms, switch between them effortlessly, and enjoy a clean,
+              unified browsing experience.
             </p>
 
-            {/* Key Features — Clean Hairline Grid (Zero Boxed Clutter) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 py-6 border-y border-white/[0.08] mb-7">
-              {HIGHLIGHTS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div key={item.title} className="flex items-start gap-3">
-                    <span className="mt-0.5 text-cyan-400 shrink-0">
-                      <Icon size={16} aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0">
-                      <h3 className="text-[13px] font-semibold text-white leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs text-zinc-400 leading-relaxed mt-0.5">
-                        {item.detail}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Release Action Buttons */}
+            {/* Official Project Links (Website & GitHub Repository) */}
             <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={OMNI_RELEASE}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#031016] text-sm font-bold tracking-tight transition-all duration-200 shadow-[0_0_28px_rgba(34,211,238,0.3)] hover:shadow-[0_0_34px_rgba(34,211,238,0.5)] hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                <Download size={16} aria-hidden="true" />
-                <span>Download APK</span>
-              </a>
-
               <a
                 href={OMNI_WEBSITE}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/[0.07] hover:bg-white/[0.13] border border-white/15 hover:border-cyan-400/40 text-white text-sm font-semibold tracking-tight transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#031016] text-sm font-bold tracking-tight transition-all duration-200 shadow-[0_0_28px_rgba(34,211,238,0.3)] hover:shadow-[0_0_34px_rgba(34,211,238,0.5)] hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                <Globe size={15} className="text-cyan-300" aria-hidden="true" />
+                <Globe size={16} aria-hidden="true" />
                 <span>Visit Website</span>
-                <ArrowUpRight size={14} className="text-zinc-400" aria-hidden="true" />
+                <ArrowUpRight size={14} aria-hidden="true" />
               </a>
 
               <a
                 href={OMNI_REPO}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-transparent hover:bg-white/[0.06] border border-white/10 hover:border-white/25 text-zinc-300 hover:text-white text-sm font-medium tracking-tight transition-all duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/[0.07] hover:bg-white/[0.13] border border-white/15 hover:border-cyan-400/40 text-white text-sm font-semibold tracking-tight transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 <Github size={15} aria-hidden="true" />
-                <span>View Source</span>
+                <span>View on GitHub</span>
               </a>
             </div>
-
-            {/* Quiet Release Metadata */}
-            <p className="mt-5 text-[11px] font-mono text-zinc-500 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-              <span>Published Dec 2026</span>
-              <span className="text-zinc-700" aria-hidden="true">·</span>
-              <span>APK 23.3 MB</span>
-              <span className="text-zinc-700" aria-hidden="true">·</span>
-              <span>MIT Open Source</span>
-            </p>
           </div>
 
           {/* RIGHT COLUMN: Real Android App Preview Showcase */}
           <div className="lg:col-span-6 flex flex-col items-center">
             <div className="relative w-full">
-              {/* Subtle ambient halo behind the tablet frame */}
               <div
                 className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-cyan-500/18 via-sky-500/10 to-emerald-400/12 blur-2xl opacity-80"
                 aria-hidden="true"
               />
 
-              {/* Sleek Android Tablet Frame */}
               <motion.div
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 className="relative rounded-[1.5rem] p-2.5 sm:p-3 bg-gradient-to-b from-zinc-800/80 to-zinc-950/95 border border-white/15 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.85)]"
               >
-                {/* Tablet top status bar detail */}
                 <div className="flex items-center justify-between px-2 pb-2 text-[10px] font-mono text-zinc-400">
                   <div className="flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/80" aria-hidden="true" />
                     <span className="text-zinc-300 font-medium">Omni Browser · Android</span>
                   </div>
-                  <span className="text-zinc-500">v1.0.0</span>
                 </div>
 
-                {/* Official Screenshot Viewport */}
                 <div className="relative aspect-[900/518] w-full rounded-[0.95rem] overflow-hidden bg-zinc-950 ring-1 ring-white/10">
                   <AnimatePresence mode="wait">
                     <motion.img
@@ -310,10 +222,9 @@ export default function OmniBrowserShowcase() {
                 </div>
               </motion.div>
 
-              {/* View Switcher Below Frame */}
               <div className="mt-5 flex items-center justify-between gap-4 px-1">
                 <span className="text-[11px] font-mono text-zinc-500 hidden sm:inline">
-                  Actual v1.0.0 screenshots
+                  Android app screenshots
                 </span>
 
                 <div
